@@ -1,8 +1,8 @@
 {
   "meta": {
     "lang": "nl",
-    "title": "LEGO® verkopen in Amsterdam | Stackback koopt je LEGO",
-    "description": "Stuur foto's via WhatsApp en krijg binnen 24 uur een eerlijk, vrijblijvend bod op je LEGO®. Gratis ophalen in Amsterdam, direct betaald.",
+    "title": "LEGO® verkopen in Amsterdam, Hilversum en Rotterdam | Stackback",
+    "description": "Stuur foto's via WhatsApp en krijg binnen 24 uur een eerlijk, vrijblijvend bod op je LEGO®. Gratis ophalen in Amsterdam, Hilversum en Rotterdam, direct betaald.",
     "ogTitle": "Ligt er LEGO® op zolder? Stackback koopt het.",
     "languageName": "Nederlands",
     "switchLabel": "English",
@@ -43,7 +43,7 @@
     "cta": "Stuur foto's via WhatsApp",
     "facts": [
       "Bod binnen 24 uur",
-      "Gratis ophalen in Amsterdam",
+      "Gratis ophalen in Amsterdam, Hilversum en Rotterdam",
       "Contant, Tikkie of overboeking"
     ],
     "call": "Liever bellen of mailen?"
@@ -182,8 +182,8 @@
         "a": "We controleren en schonen alles, maken sets waar nodig compleet en verkopen ze door aan andere bouwers en verzamelaars."
       },
       {
-        "q": "Halen jullie ook buiten Amsterdam op?",
-        "a": "Op dit moment halen we gratis op in Amsterdam. Woon je in de buurt? App ons gerust, voor een mooie collectie komen we graag langs."
+        "q": "Waar halen jullie op?",
+        "a": "We halen gratis op in Amsterdam, Hilversum en Rotterdam. In Amsterdam kan dat meestal binnen een paar dagen; in Hilversum en Rotterdam plannen we een vast ophaalmoment, meestal binnen één à twee weken. Woon je ergens anders in de buurt? App ons gerust, voor een mooie collectie komen we graag langs."
       },
       {
         "q": "Hoe betalen jullie?",
@@ -213,7 +213,7 @@
     "button": "Stuur foto's via WhatsApp"
   },
   "footer": {
-    "tagline": "Wij kopen tweedehands LEGO® in Amsterdam.",
+    "tagline": "Wij kopen tweedehands LEGO® in Amsterdam, Hilversum en Rotterdam.",
     "contact": "WhatsApp, bellen of sms",
     "kvkLabel": "KvK",
     "trademark": "LEGO® is een handelsmerk van de LEGO Group. Stackback is een zelfstandig bedrijf en niet verbonden aan of gesponsord door de LEGO Group.",
@@ -230,7 +230,7 @@
       {
         "h": "Wie zijn wij",
         "p": [
-          "Stackback koopt tweedehands LEGO® van particulieren in Amsterdam en omgeving. Voor vragen over privacy kun je ons appen, bellen of mailen: {phone} of {email}."
+          "Stackback koopt tweedehands LEGO® van particulieren in Amsterdam, Hilversum, Rotterdam en omgeving. Voor vragen over privacy kun je ons appen, bellen of mailen: {phone} of {email}."
         ]
       },
       {

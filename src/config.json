@@ -8,6 +8,7 @@
   "tiktok": "stackbacknl",
   "address": "",
   "city": "Amsterdam",
+  "areas": ["Amsterdam", "Hilversum", "Rotterdam"],
   "kvk": "",
   "goatcounter": "stackback",
   "languages": [

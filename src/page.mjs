@@ -33,7 +33,7 @@ const head = (ctx, { title, description }) => {
     name: config.brand,
     url: config.siteUrl,
     telephone: '+' + config.whatsappNumber,
-    areaServed: config.city,
+    areaServed: config.areas || config.city,
     description: c.meta.description,
     email: config.email || undefined,
     sameAs: socials(ctx).map((s) => s.href),
