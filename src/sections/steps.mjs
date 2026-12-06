@@ -20,7 +20,7 @@ export default (ctx) => {
       </li>`
       )}
     </ol>
-    <p class="steps__more"><a class="link" href="#${ctx.c.photos.id}">${esc(s.photoLink)}</a></p>
+    <p class="steps__more"><a class="link" href="${ctx.kind === 'home' ? '' : ctx.anchorBase}#${ctx.c.photos.id}">${esc(s.photoLink)}</a></p>
   </div>
 </section>`;
 };

@@ -20,6 +20,11 @@ export default (ctx) => {
       ${socialLinks(ctx, 'socials--footer')}
       <p><a class="lang" href="${ctx.otherLangHref}" hreflang="${ctx.otherLang}" lang="${ctx.otherLang}">${esc(ctx.c.meta.switchLabel)}</a></p>
     </div>
+    <nav class="footer__links" aria-label="${esc(f.linksTitle)}">
+      <p><a href="${ctx.shopHref}">${esc(f.shopLink)}</a></p>
+      <p class="footer__label">${esc(f.citiesTitle)}</p>
+      ${ctx.c.cityPages.items.map((cp) => `<p><a href="${ctx.cityHref(cp.slug)}">${esc(cp.title)}</a></p>`).join('')}
+    </nav>
     <div class="footer__legal">
       <p>${esc(f.trademark)}</p>
       <p>${esc(f.privacy)} <a href="${ctx.privacyHref}">${esc(f.privacyLink)}</a></p>

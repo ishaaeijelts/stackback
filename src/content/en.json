@@ -6,7 +6,16 @@
     "ogTitle": "Old LEGO® in the attic? Stackback buys it.",
     "languageName": "English",
     "switchLabel": "Nederlands",
-    "skipLink": "Skip to content"
+    "skipLink": "Skip to content",
+    "paymentAccepted": "Cash, Tikkie, bank transfer",
+    "knowsAbout": [
+      "LEGO",
+      "second-hand LEGO",
+      "LEGO sets",
+      "LEGO minifigures",
+      "buying LEGO",
+      "selling LEGO"
+    ]
   },
   "whatsapp": {
     "message": "Hi Stackback! I have some LEGO I'd like to sell. Here are a few photos.",
@@ -35,7 +44,8 @@
         "href": "#questions"
       }
     ],
-    "cta": "WhatsApp us"
+    "cta": "WhatsApp us",
+    "menu": "Menu"
   },
   "hero": {
     "lines": [
@@ -50,7 +60,8 @@
       "Free pickup in Amsterdam, Hilversum and Rotterdam",
       "Cash, Tikkie or bank transfer"
     ],
-    "call": "Prefer to call or email?"
+    "call": "Prefer to call or email?",
+    "shopLink": "Or buy checked LEGO® in our shop"
   },
   "steps": {
     "id": "how-it-works",
@@ -223,7 +234,10 @@
     "trademark": "LEGO® is a trademark of the LEGO Group. Stackback is an independent business and is not affiliated with or sponsored by the LEGO Group.",
     "privacy": "This website uses no cookies and no trackers from other companies.",
     "emailLabel": "Email",
-    "privacyLink": "Privacy statement"
+    "privacyLink": "Privacy statement",
+    "linksTitle": "Stackback",
+    "shopLink": "Buy second-hand LEGO",
+    "citiesTitle": "Sell LEGO"
   },
   "privacyPage": {
     "title": "Privacy statement",
@@ -333,8 +347,8 @@
       "sold": "This set is sold. Still looking for it? Message us, we may get one in again soon."
     },
     "orderButton": "Order via WhatsApp",
-    "orderHow": "You'll get a reply within a few hours with a payment request (Tikkie or bank transfer). Once you've paid, we ship the set or arrange a pickup time.",
-    "orderMessage": "Hi Stackback! I'd like to buy the {product} ({price}). I'd like it shipped / to pick it up in Amsterdam.",
+    "orderHow": "You'll get a reply within a few hours with a confirmation and a payment link. Once you've paid, we ship the set or arrange a pickup time.",
+    "orderMessage": "Hi Stackback! I'd like to buy the {product} ({price}): {url} I'd like it shipped / to pick it up in Amsterdam.",
     "checked": "We checked this set ourselves. If anything turns out to be missing after all, we'll sort it out.",
     "facts": {
       "complete": "Complete",
@@ -356,7 +370,7 @@
     "info": [
       {
         "title": "Shipping",
-        "text": "With PostNL, within 1–2 working days of payment, packed securely. Shipping costs are paid by the buyer; you'll get the exact amount when you order."
+        "text": "With PostNL, within 1–2 working days of payment, packed securely. Shipping costs {cost} within the Netherlands."
       },
       {
         "title": "Pickup",
@@ -364,12 +378,201 @@
       },
       {
         "title": "Payment",
-        "text": "By Tikkie or bank transfer, before we ship. Cash is fine for pickups."
+        "text": "Online, via Vinted or with a payment request, before we ship. Cash is fine for pickups."
       },
       {
         "title": "Returns",
         "text": "You have 14 days to change your mind after receiving it. Send the set back in the same condition and you get your money back; return shipping is paid by you."
       }
+    ],
+    "chips": {
+      "complete": "Complete",
+      "manual": "With booklet",
+      "box": "With box"
+    },
+    "filterLabel": "Filter by theme",
+    "filterAll": "All",
+    "sortLabel": "Sort",
+    "sort": {
+      "default": "Available first",
+      "asc": "Price: low to high",
+      "desc": "Price: high to low"
+    },
+    "count": "{n} sets for sale",
+    "shipLine": "+ {cost} shipping with PostNL, or free pickup in Amsterdam",
+    "checkoutButton": "Buy now",
+    "checkoutHow": "Pay securely with iDEAL or your card. We then ship the set within 1–2 working days, or arrange a pickup time.",
+    "questions": "A question first?",
+    "vintedButton": "Buy safely via Vinted",
+    "vintedHow": "You pay through Vinted, with their buyer protection. We ship the set within 1–2 working days.",
+    "orAlt": "Or order directly from us:",
+    "photoLabel": "View photo {n}",
+    "relatedTitle": "You might also like",
+    "buybarButton": "Buy",
+    "faqTitle": "Questions about buying",
+    "faq": [
+      {
+        "q": "Are the sets really complete?",
+        "a": "We check every set ourselves before it goes online. If it says \"complete\", we have checked all the parts. If something is missing after all, we'll sort it out: we send the part or refund you."
+      },
+      {
+        "q": "How much is shipping?",
+        "a": "Shipping with PostNL costs {cost} within the Netherlands, whatever the size of the set. We ship within 1–2 working days of payment, packed securely. Free pickup in Amsterdam is also possible."
+      },
+      {
+        "q": "How do I pay?",
+        "a": "If you order via WhatsApp, you'll get a payment request. If the set is also on Vinted, you can buy it there with buyer protection. Soon you'll also be able to pay online here directly with iDEAL."
+      },
+      {
+        "q": "Can I return a set?",
+        "a": "Yes, you have 14 days to change your mind after receiving it. Send the set back in the same condition and you get the purchase price back. Return shipping is paid by you."
+      },
+      {
+        "q": "Do the sets come with a box and instruction booklet?",
+        "a": "That is listed per set on its page. Most sets are sold built, without a box. Instructions for almost every set can be downloaded for free from the LEGO website."
+      },
+      {
+        "q": "Do you ship to Belgium or Germany?",
+        "a": "Through the website, only within the Netherlands for now. Live abroad? Many of our sets are also on Vinted, where you can buy them anywhere in Europe. Feel free to message us."
+      },
+      {
+        "q": "Are the sets clean?",
+        "a": "Yes, we clean sets before they go online. Second-hand LEGO can show light signs of use; the condition is listed per set."
+      }
     ]
+  },
+  "cityPages": {
+    "kicker": "Free pickup",
+    "faqTitle": "Frequently asked questions",
+    "items": [
+      {
+        "slug": "lego-verkopen-amsterdam",
+        "city": "Amsterdam",
+        "title": "Sell your LEGO® in Amsterdam",
+        "metaTitle": "Sell LEGO® in Amsterdam: free pickup, paid on the spot | Stackback",
+        "metaDescription": "Selling your LEGO® in Amsterdam? Send photos on WhatsApp and get a no-obligation offer within 24 hours. We usually pick up for free within a few days and pay on the spot.",
+        "intro": [
+          "LEGO sitting in the attic, the basement or a box under the bed? Stackback is from Amsterdam and buys second-hand LEGO all over the city: sets, minifigures and tubs full of bricks.",
+          "Send a few photos on WhatsApp and get a fair offer within 24 hours. If you say yes, we usually come and pick it up within a few days and pay right away."
+        ],
+        "facts": [
+          "Offer within 24 hours",
+          "Usually picked up within a few days",
+          "Cash, Tikkie or bank transfer"
+        ],
+        "pickupTitle": "Pickup in Amsterdam",
+        "pickup": [
+          "We live in Amsterdam ourselves, so pickup is fastest here. We'll agree on a time that suits you, evenings and weekends included.",
+          "We take a quick look at the LEGO at your place, compare it with the photos and pay right away: cash, Tikkie or bank transfer.",
+          "Live just outside Amsterdam, for example in Amstelveen, Diemen or Zaandam? Message us, we're happy to come by for a nice collection."
+        ],
+        "faq": [
+          {
+            "q": "Which parts of Amsterdam do you pick up in?",
+            "a": "All of Amsterdam, from Noord to Zuidoost and from West to Oost. Pickup is always free."
+          },
+          {
+            "q": "How soon can you come by?",
+            "a": "In Amsterdam usually within a few days after you say yes. In a hurry? Mention it on WhatsApp and we'll see what we can do."
+          },
+          {
+            "q": "Do I need to be home when you come?",
+            "a": "Yes, or someone else who can hand over the LEGO. We check it together and pay right away."
+          }
+        ]
+      },
+      {
+        "slug": "lego-verkopen-hilversum",
+        "city": "Hilversum",
+        "title": "Sell your LEGO® in Hilversum",
+        "metaTitle": "Sell LEGO® in Hilversum and het Gooi: free pickup | Stackback",
+        "metaDescription": "Selling LEGO® in Hilversum or het Gooi? Send photos on WhatsApp, get a no-obligation offer within 24 hours and we pick up for free during our regular pickup round.",
+        "intro": [
+          "Stackback buys second-hand LEGO in Hilversum and the surrounding area: complete sets, minifigures and tubs full of bricks.",
+          "Send a few photos on WhatsApp and get a fair offer within 24 hours. If you say yes, we pick it up for free during our regular pickup round in Hilversum and pay right away."
+        ],
+        "facts": [
+          "Offer within 24 hours",
+          "Regular pickup round, usually within one to two weeks",
+          "Cash, Tikkie or bank transfer"
+        ],
+        "pickupTitle": "Pickup in Hilversum",
+        "pickup": [
+          "We pick up in Hilversum during a regular pickup round, usually once every one to two weeks. After you say yes, you'll hear right away when the next one is.",
+          "We take a quick look at the LEGO at your place, compare it with the photos and pay right away: cash, Tikkie or bank transfer.",
+          "Live elsewhere in het Gooi, like Bussum, Laren or Huizen? Message us and we'll check whether it fits our route."
+        ],
+        "faq": [
+          {
+            "q": "How often do you pick up in Hilversum?",
+            "a": "Usually once every one to two weeks. After you say yes, you'll hear right away when we're coming."
+          },
+          {
+            "q": "Do you also pick up elsewhere in het Gooi?",
+            "a": "Often, yes. Tell us where you live and we'll check whether it fits our route."
+          },
+          {
+            "q": "Does the offer still stand if pickup is later?",
+            "a": "Yes. The offer stands as long as the LEGO matches the photos."
+          }
+        ]
+      },
+      {
+        "slug": "lego-verkopen-rotterdam",
+        "city": "Rotterdam",
+        "title": "Sell your LEGO® in Rotterdam",
+        "metaTitle": "Sell LEGO® in Rotterdam: free pickup, paid on the spot | Stackback",
+        "metaDescription": "Selling LEGO® in Rotterdam? Send photos on WhatsApp, get a no-obligation offer within 24 hours and we pick up for free during our regular pickup round in Rotterdam.",
+        "intro": [
+          "Stackback buys second-hand LEGO in Rotterdam: complete sets, minifigures and tubs full of bricks.",
+          "Send a few photos on WhatsApp and get a fair offer within 24 hours. If you say yes, we pick it up for free during our regular pickup round in Rotterdam and pay right away."
+        ],
+        "facts": [
+          "Offer within 24 hours",
+          "Regular pickup round, usually within one to two weeks",
+          "Cash, Tikkie or bank transfer"
+        ],
+        "pickupTitle": "Pickup in Rotterdam",
+        "pickup": [
+          "We pick up in Rotterdam during a regular pickup round, usually once every one to two weeks. After you say yes, you'll hear right away when the next one is.",
+          "We take a quick look at the LEGO at your place, compare it with the photos and pay right away: cash, Tikkie or bank transfer.",
+          "Live just outside Rotterdam, for example in Schiedam or Capelle aan den IJssel? Message us and we'll check whether it fits our route."
+        ],
+        "faq": [
+          {
+            "q": "How often do you pick up in Rotterdam?",
+            "a": "Usually once every one to two weeks. After you say yes, you'll hear right away when we're coming."
+          },
+          {
+            "q": "Do you also pick up outside Rotterdam?",
+            "a": "Often, if it fits our route. Tell us where you live."
+          },
+          {
+            "q": "Does the offer still stand if pickup is later?",
+            "a": "Yes. The offer stands as long as the LEGO matches the photos."
+          }
+        ]
+      }
+    ]
+  },
+  "notFound": {
+    "metaTitle": "Page not found | Stackback",
+    "title": "This page doesn't exist (anymore)",
+    "text": "The set may already be sold, or the link has changed. Have a look in the shop to see what's for sale now.",
+    "shop": "Go to the shop",
+    "home": "Go to the homepage"
+  },
+  "llms": {
+    "summary": "Stackback is a company from Amsterdam that buys second-hand LEGO® from private individuals and sells checked, complete second-hand LEGO sets.",
+    "facts": [
+      "Buying: send photos on WhatsApp and get a no-obligation offer within 24 hours.",
+      "Free pickup in Amsterdam (usually within a few days), Hilversum and Rotterdam (regular round, usually within one to two weeks).",
+      "Payment when we buy: right away, cash, Tikkie or bank transfer.",
+      "Selling: every set is checked for completeness; shipping with PostNL within the Netherlands or free pickup in Amsterdam; 14-day return period.",
+      "Stackback is not affiliated with the LEGO Group. LEGO® is a trademark of the LEGO Group."
+    ],
+    "sellTitle": "Sell LEGO to Stackback",
+    "buyTitle": "Buy second-hand LEGO from Stackback",
+    "contactTitle": "Contact"
   }
 }

@@ -17,6 +17,7 @@ export default (ctx) => {
         <a class="btn btn--go btn--large" id="hero-cta" ${waAttrs(ctx)}>${icon.chat}<span>${esc(h.cta)}</span></a>
         <p class="hero__call">${altContact(ctx, h.call)}</p>
       </div>
+      <p class="hero__shop"><a class="link" href="${ctx.shopHref}">${esc(h.shopLink)} →</a></p>
       <ul class="facts">
         ${join(h.facts, (f) => `<li>${icon.check}<span>${esc(f)}</span></li>`)}
       </ul>

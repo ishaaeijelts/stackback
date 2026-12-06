@@ -10,7 +10,9 @@ import faq from './sections/faq.mjs';
 import cta from './sections/cta.mjs';
 import privacy from './sections/privacy.mjs';
 import footer from './sections/footer.mjs';
-import { shopTeaser, shopSection, productSection, productJsonLd, fullName, euro } from './shop.mjs';
+import { shopTeaser, shopSection, productSection, productJsonLd, shopJsonLd, faqJsonLd, fullName, euro, photoUrl } from './shop.mjs';
+import city from './sections/city.mjs';
+import notFound from './sections/notfound.mjs';
 
 const HOME = [hero, steps, buy, pricing, shopTeaser, photos, faq, cta];
 
@@ -33,23 +35,34 @@ const csp = (config) =>
 /** JSON-LD safe for inline <script>: "<" escaped so content can never close the tag. */
 const ld = (obj) => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`;
 
-const head = (ctx, { title, description, jsonLd: pageJsonLd }) => {
+const head = (ctx, { title, description, jsonLd: pageJsonLd, image, ogType = 'website', noindex = false }) => {
   const { c, config, base } = ctx;
   const url = config.siteUrl + ctx.path;
   const alternates = config.languages
     .map((l) => `<link rel="alternate" hreflang="${l}" href="${config.siteUrl}${ctx.pathFor(l)}">`)
+    .concat(`<link rel="alternate" hreflang="x-default" href="${config.siteUrl}${ctx.pathFor(config.defaultLanguage)}">`)
     .join('\n  ');
+  // Who we are, for Google and AI assistants: a local business that buys and sells second-hand LEGO.
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
+    '@type': ['LocalBusiness', 'Store'],
+    '@id': config.siteUrl + '/#business',
     name: config.brand,
     url: config.siteUrl,
+    logo: config.siteUrl + '/assets/brand/avatar-1024.png',
+    image: config.siteUrl + '/assets/brand/og-image.png',
     telephone: '+' + config.whatsappNumber,
-    areaServed: config.areas || config.city,
-    description: c.meta.description,
     email: config.email || undefined,
+    description: c.meta.description,
+    slogan: c.meta.ogTitle,
+    areaServed: (config.areas || [config.city]).map((name) => ({ '@type': 'City', name })),
+    address: { '@type': 'PostalAddress', addressLocality: config.city, addressCountry: 'NL' },
+    priceRange: '€',
+    paymentAccepted: c.meta.paymentAccepted,
+    knowsAbout: c.meta.knowsAbout,
     sameAs: socials(ctx).map((s) => s.href),
   };
+  const ogImage = image || `${config.siteUrl}/assets/brand/og-image.png`;
   return `<!doctype html>
 <html lang="${c.meta.lang}">
 <head>
@@ -59,15 +72,15 @@ const head = (ctx, { title, description, jsonLd: pageJsonLd }) => {
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
-  <link rel="canonical" href="${url}">
+  ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`}
+  ${config.googleSiteVerification ? `<meta name="google-site-verification" content="${esc(config.googleSiteVerification)}">` : ''}
   ${alternates}
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="${ogType}">
   <meta property="og:url" content="${url}">
-  <meta property="og:title" content="${esc(c.meta.ogTitle)}">
-  <meta property="og:description" content="${esc(c.meta.description)}">
-  <meta property="og:image" content="${config.siteUrl}/assets/brand/og-image.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:title" content="${esc(ctx.kind === 'home' ? c.meta.ogTitle : title)}">
+  <meta property="og:description" content="${esc(description)}">
+  <meta property="og:image" content="${ogImage}">
+  ${image ? '' : '<meta property="og:image:width" content="1200">\n  <meta property="og:image:height" content="630">'}
   <meta property="og:locale" content="${c.meta.lang === 'nl' ? 'nl_NL' : 'en_GB'}">
   <meta property="og:site_name" content="${esc(config.brand)}">
   <meta name="twitter:card" content="summary_large_image">
@@ -78,7 +91,7 @@ const head = (ctx, { title, description, jsonLd: pageJsonLd }) => {
   <link rel="preload" href="${base}assets/fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${base}assets/css/site.css">
   <script src="${base}assets/js/early.js"></script>
-  ${ctx.kind === 'home' ? ld(jsonLd) : ''}
+  ${ctx.kind === 'home' || ctx.kind === 'city' ? ld(jsonLd) + (ctx.kind === 'city' ? '' : '\n  ' + ld(faqJsonLd(ctx, c.faq.items))) : ''}
   ${pageJsonLd ? [].concat(pageJsonLd).map(ld).join('\n  ') : ''}
   ${config.goatcounter ? `<meta name="goatcounter" content="${esc(config.goatcounter)}">` : ''}
 </head>
@@ -103,7 +116,17 @@ export const privacyPage = (ctx) =>
   shell(ctx, { title: ctx.c.privacyPage.metaTitle, description: ctx.c.meta.description }, [privacy]);
 
 export const shopPage = (ctx) =>
-  shell(ctx, { title: ctx.c.shop.metaTitle, description: ctx.c.shop.metaDescription }, [shopSection]);
+  shell(ctx, { title: ctx.c.shop.metaTitle, description: ctx.c.shop.metaDescription, jsonLd: shopJsonLd(ctx) }, [shopSection]);
+
+/** Landing page per pickup city ("LEGO verkopen in Amsterdam"), reusing the homepage sections. */
+export const cityPage = (ctx) =>
+  shell(
+    ctx,
+    { title: ctx.city.metaTitle, description: ctx.city.metaDescription, jsonLd: faqJsonLd(ctx, ctx.city.faq) },
+    [city, steps, buy, pricing, shopTeaser, cta]
+  );
+
+export const notFoundPage = (ctx) => shell(ctx, { title: ctx.c.notFound.metaTitle, description: ctx.c.meta.description, noindex: true }, [notFound]);
 
 export const productPage = (ctx) => {
   const p = ctx.product;
@@ -114,6 +137,8 @@ export const productPage = (ctx) => {
       title: ctx.c.shop.productMetaTitle.replace('{product}', fullName(p, ctx.lang)).replace('{price}', price),
       description: ctx.c.shop.productMetaDescription.replace('{product}', fullName(p, ctx.lang)).replace('{price}', price),
       jsonLd: productJsonLd(ctx, p),
+      image: p.photos && p.photos.length ? photoUrl(ctx, p, p.photos[0]) : undefined,
+      ogType: 'product',
     },
     [productSection]
   );

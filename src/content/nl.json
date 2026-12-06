@@ -6,7 +6,16 @@
     "ogTitle": "Ligt er LEGO® op zolder? Stackback koopt het.",
     "languageName": "Nederlands",
     "switchLabel": "English",
-    "skipLink": "Naar de inhoud"
+    "skipLink": "Naar de inhoud",
+    "paymentAccepted": "Contant, Tikkie, bankoverschrijving",
+    "knowsAbout": [
+      "LEGO",
+      "tweedehands LEGO",
+      "LEGO sets",
+      "LEGO minifiguren",
+      "LEGO inkoop",
+      "LEGO verkopen"
+    ]
   },
   "whatsapp": {
     "message": "Hoi Stackback! Ik heb LEGO die ik wil verkopen. Hierbij een paar foto's.",
@@ -35,7 +44,8 @@
         "href": "#vragen"
       }
     ],
-    "cta": "WhatsApp ons"
+    "cta": "WhatsApp ons",
+    "menu": "Menu"
   },
   "hero": {
     "lines": [
@@ -50,7 +60,8 @@
       "Gratis ophalen in Amsterdam, Hilversum en Rotterdam",
       "Contant, Tikkie of overboeking"
     ],
-    "call": "Liever bellen of mailen?"
+    "call": "Liever bellen of mailen?",
+    "shopLink": "Of koop gecontroleerde LEGO® in onze shop"
   },
   "steps": {
     "id": "zo-werkt-het",
@@ -223,7 +234,10 @@
     "trademark": "LEGO® is een handelsmerk van de LEGO Group. Stackback is een zelfstandig bedrijf en niet verbonden aan of gesponsord door de LEGO Group.",
     "privacy": "Deze website gebruikt geen cookies en geen trackers van andere bedrijven.",
     "emailLabel": "E-mail",
-    "privacyLink": "Privacyverklaring"
+    "privacyLink": "Privacyverklaring",
+    "linksTitle": "Stackback",
+    "shopLink": "Tweedehands LEGO kopen",
+    "citiesTitle": "LEGO verkopen"
   },
   "privacyPage": {
     "title": "Privacyverklaring",
@@ -333,8 +347,8 @@
       "sold": "Deze set is verkocht. Zoek je hem nog? App ons, misschien krijgen we hem binnenkort weer binnen."
     },
     "orderButton": "Bestel via WhatsApp",
-    "orderHow": "Je krijgt binnen een paar uur antwoord met een betaalverzoek (Tikkie of overboeking). Zodra je betaald hebt, versturen we de set of spreken we een ophaalmoment af.",
-    "orderMessage": "Hoi Stackback! Ik wil graag de {product} kopen ({price}). Ik wil hem graag laten verzenden / ophalen in Amsterdam.",
+    "orderHow": "Je krijgt binnen een paar uur antwoord met de bevestiging en een betaallink. Zodra je betaald hebt, versturen we de set of spreken we een ophaalmoment af.",
+    "orderMessage": "Hoi Stackback! Ik wil graag de {product} kopen ({price}): {url} Ik wil hem laten verzenden / ophalen in Amsterdam.",
     "checked": "We hebben deze set zelf nagelopen. Mist er onverhoopt toch iets, dan lossen we dat op.",
     "facts": {
       "complete": "Compleet",
@@ -356,7 +370,7 @@
     "info": [
       {
         "title": "Verzenden",
-        "text": "Met PostNL, binnen 1–2 werkdagen na betaling, stevig verpakt. De verzendkosten zijn voor de koper. Je hoort het exacte bedrag als je bestelt."
+        "text": "Met PostNL, binnen 1–2 werkdagen na betaling, stevig verpakt. Verzenden kost {cost} binnen Nederland."
       },
       {
         "title": "Ophalen",
@@ -364,12 +378,201 @@
       },
       {
         "title": "Betalen",
-        "text": "Via Tikkie of overboeking, voordat we verzenden. Bij ophalen kan ook contant."
+        "text": "Online, via Vinted of met een betaalverzoek, voordat we verzenden. Bij ophalen kan ook contant."
       },
       {
         "title": "Bedenktijd",
         "text": "Je hebt 14 dagen bedenktijd na ontvangst. Stuur de set in dezelfde staat terug en je krijgt je geld terug; de retourkosten zijn voor jou."
       }
+    ],
+    "chips": {
+      "complete": "Compleet",
+      "manual": "Met boekje",
+      "box": "Met doos"
+    },
+    "filterLabel": "Filter op thema",
+    "filterAll": "Alles",
+    "sortLabel": "Sorteer",
+    "sort": {
+      "default": "Beschikbaar eerst",
+      "asc": "Prijs: laag naar hoog",
+      "desc": "Prijs: hoog naar laag"
+    },
+    "count": "{n} sets te koop",
+    "shipLine": "+ {cost} verzending met PostNL, of gratis ophalen in Amsterdam",
+    "checkoutButton": "Nu kopen",
+    "checkoutHow": "Je rekent veilig af met iDEAL of je bankpas. Daarna versturen we de set binnen 1–2 werkdagen, of spreken we een ophaalmoment af.",
+    "questions": "Eerst een vraag?",
+    "vintedButton": "Koop veilig via Vinted",
+    "vintedHow": "Je betaalt via Vinted, met hun kopersbescherming. Wij versturen de set binnen 1–2 werkdagen.",
+    "orAlt": "Of bestel direct bij ons:",
+    "photoLabel": "Foto {n} bekijken",
+    "relatedTitle": "Misschien ook iets voor jou",
+    "buybarButton": "Kopen",
+    "faqTitle": "Vragen over kopen",
+    "faq": [
+      {
+        "q": "Zijn de sets echt compleet?",
+        "a": "We lopen elke set zelf na voordat hij online komt. Staat er \"compleet\", dan hebben we alle onderdelen gecontroleerd. Mist er toch iets, dan lossen we dat op: we sturen het onderdeel na of je krijgt geld terug."
+      },
+      {
+        "q": "Wat kost verzenden?",
+        "a": "Verzenden met PostNL kost {cost} binnen Nederland, ongeacht de grootte van de set. We versturen binnen 1–2 werkdagen na betaling, stevig verpakt. Gratis ophalen in Amsterdam kan ook."
+      },
+      {
+        "q": "Hoe betaal ik?",
+        "a": "Bestel je via WhatsApp, dan krijg je een betaalverzoek. Staat de set ook op Vinted, dan kun je daar met kopersbescherming kopen. Binnenkort kun je hier ook direct online afrekenen met iDEAL."
+      },
+      {
+        "q": "Kan ik een set retourneren?",
+        "a": "Ja, je hebt 14 dagen bedenktijd na ontvangst. Stuur de set in dezelfde staat terug en je krijgt het aankoopbedrag terug. De kosten voor het terugsturen zijn voor jou."
+      },
+      {
+        "q": "Zitten er een doos en bouwboekje bij?",
+        "a": "Dat staat per set op de pagina. De meeste sets verkopen we opgebouwd, zonder doos. Bouwinstructies van bijna alle sets kun je gratis downloaden op de website van LEGO."
+      },
+      {
+        "q": "Versturen jullie ook naar België of Duitsland?",
+        "a": "Via de website voorlopig alleen binnen Nederland. Woon je in het buitenland? Veel van onze sets staan ook op Vinted, daar kun je ze in heel Europa kopen. App ons gerust."
+      },
+      {
+        "q": "Zijn de sets schoon?",
+        "a": "Ja, we maken sets schoon voordat ze online komen. Tweedehands LEGO kan kleine gebruikssporen hebben; de staat staat per set op de pagina."
+      }
     ]
+  },
+  "cityPages": {
+    "kicker": "Gratis ophalen",
+    "faqTitle": "Veelgestelde vragen",
+    "items": [
+      {
+        "slug": "lego-verkopen-amsterdam",
+        "city": "Amsterdam",
+        "title": "LEGO® verkopen in Amsterdam",
+        "metaTitle": "LEGO® verkopen in Amsterdam: gratis opgehaald, direct betaald | Stackback",
+        "metaDescription": "Je LEGO® verkopen in Amsterdam? Stuur foto's via WhatsApp en krijg binnen 24 uur een vrijblijvend bod. We halen meestal binnen een paar dagen gratis op en betalen direct.",
+        "intro": [
+          "Ligt er LEGO op zolder, in de kelder of in een doos onder het bed? Stackback komt uit Amsterdam en koopt tweedehands LEGO in de hele stad: sets, poppetjes en bakken vol stenen.",
+          "Je stuurt een paar foto's via WhatsApp en krijgt binnen 24 uur een eerlijk bod. Zeg je ja, dan komen we het meestal binnen een paar dagen bij je ophalen en betalen we meteen."
+        ],
+        "facts": [
+          "Bod binnen 24 uur",
+          "Meestal binnen een paar dagen opgehaald",
+          "Contant, Tikkie of overboeking"
+        ],
+        "pickupTitle": "Ophalen in Amsterdam",
+        "pickup": [
+          "We wonen zelf in Amsterdam, dus ophalen gaat hier het snelst. In overleg prikken we een moment dat jou uitkomt, ook 's avonds of in het weekend.",
+          "We kijken de LEGO kort bij je na, vergelijken het met de foto's en betalen direct: contant, met een Tikkie of per overboeking.",
+          "Woon je net buiten Amsterdam, bijvoorbeeld in Amstelveen, Diemen of Zaandam? App ons, voor een mooie collectie komen we graag langs."
+        ],
+        "faq": [
+          {
+            "q": "In welke delen van Amsterdam halen jullie op?",
+            "a": "In heel Amsterdam, van Noord tot Zuidoost en van West tot Oost. Ophalen is altijd gratis."
+          },
+          {
+            "q": "Hoe snel kunnen jullie langskomen?",
+            "a": "In Amsterdam meestal binnen een paar dagen na je ja. Heb je haast? Zeg het in de WhatsApp, dan kijken we wat er kan."
+          },
+          {
+            "q": "Moet ik thuis zijn als jullie komen?",
+            "a": "Ja, of iemand anders die de LEGO kan meegeven. We kijken het even samen na en betalen direct."
+          }
+        ]
+      },
+      {
+        "slug": "lego-verkopen-hilversum",
+        "city": "Hilversum",
+        "title": "LEGO® verkopen in Hilversum",
+        "metaTitle": "LEGO® verkopen in Hilversum en het Gooi: gratis opgehaald | Stackback",
+        "metaDescription": "LEGO® verkopen in Hilversum of het Gooi? Stuur foto's via WhatsApp, krijg binnen 24 uur een vrijblijvend bod en we halen gratis op tijdens ons vaste ophaalmoment.",
+        "intro": [
+          "Stackback koopt tweedehands LEGO in Hilversum en omgeving: complete sets, poppetjes en bakken vol stenen.",
+          "Stuur een paar foto's via WhatsApp en je krijgt binnen 24 uur een eerlijk bod. Zeg je ja, dan halen we het gratis op tijdens ons vaste ophaalmoment in Hilversum en betalen we direct."
+        ],
+        "facts": [
+          "Bod binnen 24 uur",
+          "Vast ophaalmoment, meestal binnen één à twee weken",
+          "Contant, Tikkie of overboeking"
+        ],
+        "pickupTitle": "Ophalen in Hilversum",
+        "pickup": [
+          "We halen in Hilversum op tijdens een vast ophaalmoment, meestal één keer per één à twee weken. Na je ja hoor je meteen wanneer het volgende moment is.",
+          "We kijken de LEGO kort bij je na, vergelijken het met de foto's en betalen direct: contant, met een Tikkie of per overboeking.",
+          "Woon je elders in het Gooi, zoals in Bussum, Laren of Huizen? App ons gerust, dan kijken we of het op onze route past."
+        ],
+        "faq": [
+          {
+            "q": "Hoe vaak halen jullie op in Hilversum?",
+            "a": "Meestal één keer per één à twee weken. Na je ja hoor je meteen wanneer we langskomen."
+          },
+          {
+            "q": "Halen jullie ook op in de rest van het Gooi?",
+            "a": "Vaak wel. App ons waar je woont, dan kijken we of het op onze route past."
+          },
+          {
+            "q": "Staat het bod nog als het ophaalmoment later is?",
+            "a": "Ja. Het bod staat, zolang de LEGO overeenkomt met de foto's."
+          }
+        ]
+      },
+      {
+        "slug": "lego-verkopen-rotterdam",
+        "city": "Rotterdam",
+        "title": "LEGO® verkopen in Rotterdam",
+        "metaTitle": "LEGO® verkopen in Rotterdam: gratis opgehaald, direct betaald | Stackback",
+        "metaDescription": "LEGO® verkopen in Rotterdam? Stuur foto's via WhatsApp, krijg binnen 24 uur een vrijblijvend bod en we halen gratis op tijdens ons vaste ophaalmoment in Rotterdam.",
+        "intro": [
+          "Stackback koopt tweedehands LEGO in Rotterdam: complete sets, poppetjes en bakken vol stenen.",
+          "Stuur een paar foto's via WhatsApp en je krijgt binnen 24 uur een eerlijk bod. Zeg je ja, dan halen we het gratis op tijdens ons vaste ophaalmoment in Rotterdam en betalen we direct."
+        ],
+        "facts": [
+          "Bod binnen 24 uur",
+          "Vast ophaalmoment, meestal binnen één à twee weken",
+          "Contant, Tikkie of overboeking"
+        ],
+        "pickupTitle": "Ophalen in Rotterdam",
+        "pickup": [
+          "We halen in Rotterdam op tijdens een vast ophaalmoment, meestal één keer per één à twee weken. Na je ja hoor je meteen wanneer het volgende moment is.",
+          "We kijken de LEGO kort bij je na, vergelijken het met de foto's en betalen direct: contant, met een Tikkie of per overboeking.",
+          "Woon je net buiten Rotterdam, bijvoorbeeld in Schiedam of Capelle aan den IJssel? App ons gerust, dan kijken we of het op onze route past."
+        ],
+        "faq": [
+          {
+            "q": "Hoe vaak halen jullie op in Rotterdam?",
+            "a": "Meestal één keer per één à twee weken. Na je ja hoor je meteen wanneer we langskomen."
+          },
+          {
+            "q": "Halen jullie ook op buiten Rotterdam?",
+            "a": "Vaak wel, als het op onze route past. App ons waar je woont."
+          },
+          {
+            "q": "Staat het bod nog als het ophaalmoment later is?",
+            "a": "Ja. Het bod staat, zolang de LEGO overeenkomt met de foto's."
+          }
+        ]
+      }
+    ]
+  },
+  "notFound": {
+    "metaTitle": "Pagina niet gevonden | Stackback",
+    "title": "Deze pagina bestaat niet (meer)",
+    "text": "Misschien is de set al verkocht, of is de link veranderd. Kijk in de shop wat er nu te koop is.",
+    "shop": "Naar de shop",
+    "home": "Naar de homepage"
+  },
+  "llms": {
+    "summary": "Stackback is een bedrijf uit Amsterdam dat tweedehands LEGO® inkoopt bij particulieren en gecontroleerde, complete tweedehands LEGO-sets verkoopt.",
+    "facts": [
+      "Inkoop: stuur foto's via WhatsApp en krijg binnen 24 uur een vrijblijvend bod.",
+      "Gratis ophalen in Amsterdam (meestal binnen een paar dagen), Hilversum en Rotterdam (vast ophaalmoment, meestal binnen één à twee weken).",
+      "Betaling bij inkoop: direct, contant, via Tikkie of per bankoverschrijving.",
+      "Verkoop: elke set wordt gecontroleerd op compleetheid; verzending met PostNL binnen Nederland of gratis ophalen in Amsterdam; 14 dagen bedenktijd.",
+      "Stackback is niet verbonden aan de LEGO Group. LEGO® is een handelsmerk van de LEGO Group."
+    ],
+    "sellTitle": "LEGO verkopen aan Stackback",
+    "buyTitle": "Tweedehands LEGO kopen bij Stackback",
+    "contactTitle": "Contact"
   }
 }
