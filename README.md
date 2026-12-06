@@ -1,6 +1,9 @@
 # Stackback website
 
-De website van Stackback (stackback.nl). Eén pagina, Nederlands op `/` en Engels op `/en/`. Statisch, snel, geen cookies, geen dependencies.
+De website van Stackback (stackback.nl): homepage (LEGO verkopen), webshop (`/shop/`), stadspagina's (Amsterdam, Hilversum, Rotterdam) en privacyverklaring. Nederlands op `/`, Engels op `/en/`. Statisch, snel, geen cookies, geen scripts van derden, geen dependencies.
+
+**Shop beheren?** Zie [`docs/shop-werkwijze.md`](docs/shop-werkwijze.md).
+**Beveiliging:** zie [`docs/beveiliging.md`](docs/beveiliging.md).
 
 ## Lokaal bekijken
 
@@ -19,6 +22,10 @@ cd dist && python3 -m http.server 8080
 | Kleuren en lettertypes | bovenaan `public/assets/css/site.css` |
 | Opbouw van een sectie | `src/sections/<naam>.mjs` |
 | Volgorde van secties | `src/page.mjs` |
+| Voorraad van de shop | `src/products.json` |
+| Stadspagina's | `cityPages` in beide content-bestanden |
+| Verzendkosten | `shippingCost` in `src/config.json` |
+| Google Search Console-code | `googleSiteVerification` in `src/config.json` |
 
 Werk je met een AI? Laat hem eerst `AGENTS.md` lezen. Daar staat precies welk bestand waarvoor is, zodat hij niet de hele code hoeft te lezen.
 

@@ -2,6 +2,7 @@
 // No dependencies. Text lives in src/content/<lang>.json, layout in src/sections/*.mjs, stock in src/products.json.
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync } from 'node:fs';
 import { join, dirname } from 'node:path';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { homePage, privacyPage, shopPage, productPage, cityPage, notFoundPage } from './src/page.mjs';
 import { visibleProducts, fullName, euro } from './src/shop.mjs';
@@ -39,6 +40,11 @@ mkdirSync(dist, { recursive: true });
 cpSync(join(root, 'public'), dist, { recursive: true });
 
 const today = new Date().toISOString().slice(0, 10);
+// Version stamp for CSS/JS, so visitors get the new files right after a change (no stale cache).
+config.assetVersion = createHash('sha256')
+  .update(['assets/css/site.css', 'assets/js/site.js', 'assets/js/early.js'].map((f) => readFileSync(join(root, 'public', f))).join(''))
+  .digest('hex')
+  .slice(0, 10);
 const sitemap = [];
 for (const lang of config.languages) {
   const c = content[lang];

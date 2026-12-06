@@ -89,8 +89,8 @@ const head = (ctx, { title, description, jsonLd: pageJsonLd, image, ogType = 'we
   <link rel="apple-touch-icon" href="${base}assets/brand/apple-touch-icon.png">
   <link rel="preload" href="${base}assets/fonts/bricolage-grotesque-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="${base}assets/fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="${base}assets/css/site.css">
-  <script src="${base}assets/js/early.js"></script>
+  <link rel="stylesheet" href="${base}assets/css/site.css?v=${config.assetVersion}">
+  <script src="${base}assets/js/early.js?v=${config.assetVersion}"></script>
   ${ctx.kind === 'home' || ctx.kind === 'city' ? ld(jsonLd) + (ctx.kind === 'city' ? '' : '\n  ' + ld(faqJsonLd(ctx, c.faq.items))) : ''}
   ${pageJsonLd ? [].concat(pageJsonLd).map(ld).join('\n  ') : ''}
   ${config.goatcounter ? `<meta name="goatcounter" content="${esc(config.goatcounter)}">` : ''}
@@ -105,7 +105,7 @@ ${header(ctx)}
 ${sections.map((s) => s(ctx)).join('\n')}
 </main>
 ${footer(ctx)}
-<script src="${ctx.base}assets/js/site.js" defer></script>
+<script src="${ctx.base}assets/js/site.js?v=${ctx.config.assetVersion}" defer></script>
 </body>
 </html>
 `;
