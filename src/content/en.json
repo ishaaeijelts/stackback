@@ -15,6 +15,10 @@
   "nav": {
     "items": [
       {
+        "label": "Shop",
+        "href": "shop/"
+      },
+      {
         "label": "How it works",
         "href": "#how-it-works"
       },
@@ -283,5 +287,72 @@
   },
   "contact": {
     "or": "or"
+  },
+  "shop": {
+    "navLabel": "Shop",
+    "metaTitle": "Buy second-hand LEGO®, checked and complete | Stackback",
+    "metaDescription": "Buy second-hand LEGO® sets from Stackback in Amsterdam. Every set checked for completeness piece by piece, fairly priced, shipped with PostNL or free pickup in Amsterdam.",
+    "productMetaTitle": "Buy {product} for {price} | Stackback",
+    "productMetaDescription": "{product}, second-hand and checked by us for completeness. {price}. Shipped with PostNL or free pickup in Amsterdam.",
+    "title": "Buy second-hand LEGO®",
+    "intro": "Sets we bought ourselves, checked piece by piece and fairly priced. What you see is what you get.",
+    "assurances": [
+      "Every set checked by us for completeness",
+      "Packed securely, shipped within 1–2 working days",
+      "Free pickup in Amsterdam"
+    ],
+    "empty": "There is nothing in the shop right now. Check back soon, or follow us on Instagram and TikTok.",
+    "teaserId": "for-sale",
+    "teaserTitle": "For sale now",
+    "teaserIntro": "We sell too: checked second-hand sets, fairly priced.",
+    "teaserLink": "See the whole shop",
+    "photoSoon": "Photos coming",
+    "status": {
+      "reserved": "Reserved",
+      "sold": "Sold"
+    },
+    "unavailable": {
+      "reserved": "This set is reserved. If the sale falls through, it will be available here again.",
+      "sold": "This set is sold. Still looking for it? Message us, we may get one in again soon."
+    },
+    "orderButton": "Order via WhatsApp",
+    "orderHow": "You'll get a reply within a few hours with a payment request (Tikkie or bank transfer). Once you've paid, we ship the set or arrange a pickup time.",
+    "orderMessage": "Hi Stackback! I'd like to buy the {product} ({price}). I'd like it shipped / to pick it up in Amsterdam.",
+    "checked": "We checked this set ourselves. If anything turns out to be missing after all, we'll sort it out.",
+    "facts": {
+      "complete": "Complete",
+      "incomplete": "Not complete (see description)",
+      "built": "Built",
+      "unbuilt": "Not built (in parts)",
+      "manual": "With instruction booklet",
+      "noManual": "Without instruction booklet (free to download from LEGO)",
+      "box": "With original box",
+      "noBox": "Without box",
+      "conditionLabel": "Condition",
+      "condition": {
+        "new": "New",
+        "veryGood": "Very good",
+        "good": "Good",
+        "fair": "Fair"
+      }
+    },
+    "info": [
+      {
+        "title": "Shipping",
+        "text": "With PostNL, within 1–2 working days of payment, packed securely. Shipping costs are paid by the buyer; you'll get the exact amount when you order."
+      },
+      {
+        "title": "Pickup",
+        "text": "Free pickup in Amsterdam is also possible. We'll agree on a time together."
+      },
+      {
+        "title": "Payment",
+        "text": "By Tikkie or bank transfer, before we ship. Cash is fine for pickups."
+      },
+      {
+        "title": "Returns",
+        "text": "You have 14 days to change your mind after receiving it. Send the set back in the same condition and you get your money back; return shipping is paid by you."
+      }
+    ]
   }
 }

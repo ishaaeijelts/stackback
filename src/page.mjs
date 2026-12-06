@@ -10,8 +10,9 @@ import faq from './sections/faq.mjs';
 import cta from './sections/cta.mjs';
 import privacy from './sections/privacy.mjs';
 import footer from './sections/footer.mjs';
+import { shopTeaser, shopSection, productSection, productJsonLd, fullName, euro } from './shop.mjs';
 
-const HOME = [hero, steps, buy, pricing, photos, faq, cta];
+const HOME = [hero, steps, buy, pricing, shopTeaser, photos, faq, cta];
 
 // Anonymous, cookieless visit counter. Only added when config.goatcounter is filled in.
 // The path includes ?ref=CODE so flyer scans per code show up separately.
@@ -21,7 +22,7 @@ const goatcounter = (code) =>
   <script data-goatcounter="https://${esc(code)}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>`
     : '';
 
-const head = (ctx, { title, description }) => {
+const head = (ctx, { title, description, jsonLd: pageJsonLd }) => {
   const { c, config, base } = ctx;
   const url = config.siteUrl + ctx.path;
   const alternates = config.languages
@@ -65,6 +66,7 @@ const head = (ctx, { title, description }) => {
   <link rel="stylesheet" href="${base}assets/css/site.css">
   <script>document.documentElement.classList.add('js')</script>
   ${ctx.kind === 'home' ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>` : ''}
+  ${pageJsonLd ? `<script type="application/ld+json">${JSON.stringify(pageJsonLd).replace(/</g, '\\u003c')}</script>` : ''}
   ${goatcounter(config.goatcounter)}
 </head>
 <body>`;
@@ -86,3 +88,20 @@ export const homePage = (ctx) => shell(ctx, { title: ctx.c.meta.title, descripti
 
 export const privacyPage = (ctx) =>
   shell(ctx, { title: ctx.c.privacyPage.metaTitle, description: ctx.c.meta.description }, [privacy]);
+
+export const shopPage = (ctx) =>
+  shell(ctx, { title: ctx.c.shop.metaTitle, description: ctx.c.shop.metaDescription }, [shopSection]);
+
+export const productPage = (ctx) => {
+  const p = ctx.product;
+  const price = euro(p.price, ctx.lang);
+  return shell(
+    ctx,
+    {
+      title: ctx.c.shop.productMetaTitle.replace('{product}', fullName(p, ctx.lang)).replace('{price}', price),
+      description: ctx.c.shop.productMetaDescription.replace('{product}', fullName(p, ctx.lang)).replace('{price}', price),
+      jsonLd: productJsonLd(ctx, p),
+    },
+    [productSection]
+  );
+};

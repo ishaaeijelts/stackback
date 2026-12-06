@@ -3,7 +3,8 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { homePage, privacyPage } from './src/page.mjs';
+import { homePage, privacyPage, shopPage, productPage } from './src/page.mjs';
+import { visibleProducts } from './src/shop.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const dist = join(root, 'dist');
@@ -13,8 +14,12 @@ const config = readJson('src/config.json');
 const langDir = (lang) => (lang === config.defaultLanguage ? '' : `${lang}/`);
 
 // Every page: its folder (relative to the language root) and its renderer.
+// Product pages are generated from src/products.json (hidden products get no page).
+const products = readJson('src/products.json').items;
 const PAGES = [
   { kind: 'home', dir: '', render: homePage },
+  { kind: 'shop', dir: 'shop/', render: shopPage },
+  ...visibleProducts(products).map((product) => ({ kind: 'product', dir: `shop/${product.slug}/`, render: productPage, product })),
   { kind: 'privacy', dir: 'privacy/', render: privacyPage },
 ];
 
@@ -44,6 +49,9 @@ for (const lang of config.languages) {
       anchorBase: page.kind === 'home' ? '' : toLangRoot || './',
       privacyHref: (toLangRoot || '') + 'privacy/',
       otherLangHref: up + langDir(otherLang) + page.dir || './',
+      shopHref: (toLangRoot || '') + 'shop/',
+      products,
+      product: page.product,
     };
     const outDir = join(dist, rel);
     mkdirSync(outDir, { recursive: true });

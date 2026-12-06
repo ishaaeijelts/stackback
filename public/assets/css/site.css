@@ -309,3 +309,60 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+/* Shop: product cards, product page */
+.brick--ink { fill: var(--ink); }
+.shop h1 { font-size: var(--step-3); }
+.shop-head { max-width: none; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; }
+.shop-head > div { max-width: 40rem; }
+.shop-head .lead { margin: 0; }
+.shop-assure { margin-top: 1.25em; font-size: var(--step--1); }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: clamp(16px, 2.5vw, 28px); }
+.card__link { display: flex; flex-direction: column; height: 100%; text-decoration: none; color: var(--ink); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--paper); transition: border-color 0.15s ease, transform 0.15s ease; }
+.card__link:hover { border-color: var(--ink); transform: translateY(-2px); }
+.card__media { position: relative; aspect-ratio: 4 / 3; background: var(--fog); }
+.card__img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.card__body { padding: 14px 16px 18px; display: grid; gap: 2px; }
+.card__theme { margin: 0; font-size: 0.8125rem; color: var(--ink-soft); }
+.card__title { margin: 0; font-size: var(--step-0); }
+.card__price { margin: 6px 0 0; font-family: var(--font-display); font-weight: 800; font-size: var(--step-1); }
+.card--sold .card__img { filter: grayscale(1); opacity: 0.6; }
+.ph { display: grid; place-content: center; justify-items: center; gap: 6px; text-align: center; padding: 16px; }
+.ph--tangerine { background: #ffe1cc; }
+.ph--mint { background: #d5f3e6; }
+.ph--lilac { background: #ebe4ff; }
+.ph--butter { background: #fff1c7; }
+.ph .brick { width: 40px; height: 30px; opacity: 0.85; }
+.ph__set { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.4rem, 1rem + 1.6vw, 2.2rem); letter-spacing: -0.02em; line-height: 1.1; }
+.ph__note { font-size: 0.8125rem; color: var(--ink-soft); }
+.badge { position: absolute; top: 12px; left: 12px; padding: 0.3em 0.75em; border-radius: 999px; font-size: 0.8125rem; font-weight: 700; background: var(--ink); color: #fff; }
+.badge--reserved { background: var(--butter); color: var(--ink); }
+.shop-info { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: clamp(48px, 7vw, 88px); padding-top: 32px; border-top: 1px solid var(--line); }
+.shop-info h2 { font-size: var(--step-1); }
+.shop-info p { color: var(--ink-soft); font-size: var(--step--1); margin: 0; }
+@media (max-width: 860px) { .shop-info { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .shop-info { grid-template-columns: 1fr; } }
+
+.product { padding-top: clamp(24px, 4vw, 48px); }
+.crumbs { font-size: var(--step--1); color: var(--ink-soft); margin-bottom: 20px; }
+.crumbs a { color: var(--ink); }
+.product__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
+.product__media { position: relative; }
+.product__img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; display: grid; background: var(--fog); }
+.product__thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 10px; }
+.product__thumbs img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; }
+.product__title { font-size: var(--step-2); }
+.product__price { font-family: var(--font-display); font-weight: 800; font-size: var(--step-3); margin: 0 0 0.5em; line-height: 1; }
+.product__facts { margin-bottom: 1.25em; }
+.product__facts .is-no .icon { color: var(--ink-soft); }
+.product__action { margin: 24px 0; }
+.product__how { margin-top: 12px; }
+.product__unavailable { padding: 16px 18px; border-radius: var(--radius); background: var(--fog); font-weight: 700; }
+.product__terms { padding-top: 20px; border-top: 1px solid var(--line); font-size: var(--step--1); color: var(--ink-soft); }
+.product__terms strong { color: var(--ink); }
+@media (max-width: 860px) { .product__grid { grid-template-columns: 1fr; } }
+.ph__set--long { font-size: var(--step-1); }
+.product__img.ph--tangerine { background: #ffe1cc; }
+.product__img.ph--mint { background: #d5f3e6; }
+.product__img.ph--lilac { background: #ebe4ff; }
+.product__img.ph--butter { background: #fff1c7; }
