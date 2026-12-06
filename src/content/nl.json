@@ -221,24 +221,27 @@
     "contact": "WhatsApp, bellen of sms",
     "kvkLabel": "KvK",
     "trademark": "LEGO® is een handelsmerk van de LEGO Group. Stackback is een zelfstandig bedrijf en niet verbonden aan of gesponsord door de LEGO Group.",
-    "privacy": "Deze website gebruikt geen cookies. Bezoeken tellen we anoniem.",
+    "privacy": "Deze website gebruikt geen cookies en geen trackers van andere bedrijven.",
     "emailLabel": "E-mail",
     "privacyLink": "Privacyverklaring"
   },
   "privacyPage": {
     "title": "Privacyverklaring",
     "metaTitle": "Privacyverklaring | Stackback",
-    "updated": "Laatst bijgewerkt: 28 oktober 2026",
+    "updated": "Laatst bijgewerkt: 7 december 2026",
     "back": "Terug naar de homepage",
     "sections": [
       {
         "h": "Wie zijn wij",
         "p": [
-          "Stackback koopt tweedehands LEGO® van particulieren in Amsterdam, Hilversum, Rotterdam en omgeving. Voor vragen over privacy kun je ons appen, bellen of mailen: {phone} of {email}."
+          "Stackback koopt tweedehands LEGO® van particulieren in Amsterdam, Hilversum, Rotterdam en omgeving, en verkoopt gecontroleerde tweedehands sets via deze website en Vinted. Voor vragen over privacy kun je ons appen, bellen of mailen: {phone} of {email}."
         ]
       },
       {
         "h": "Welke gegevens we gebruiken",
+        "p": [
+          "Als je LEGO aan ons verkoopt:"
+        ],
         "list": [
           "Je telefoonnummer en de naam die je in WhatsApp gebruikt.",
           "De foto's en informatie die je ons stuurt over je LEGO.",
@@ -247,34 +250,48 @@
         ]
       },
       {
+        "h": "Als je bij ons koopt",
+        "list": [
+          "Je naam, telefoonnummer en/of e-mailadres, om je bestelling te bevestigen en vragen te beantwoorden.",
+          "Je bezorgadres, als we je bestelling versturen.",
+          "Gegevens over je betaling (bedrag, datum, betaalmethode). Je bankgegevens of kaartnummer zien wij niet als je online betaalt; die verwerkt de betaaldienst."
+        ]
+      },
+      {
         "h": "Waarvoor we ze gebruiken",
         "p": [
-          "Alleen om je een bod te doen, het ophalen af te spreken, je te betalen en onze administratie bij te houden. We sturen je geen reclame en gebruiken je gegevens niet voor iets anders."
+          "Alleen om je een bod te doen, een aankoop of verkoop af te ronden, te betalen of te versturen, je te helpen bij vragen of een retour, en onze administratie bij te houden. We sturen je geen reclame en gebruiken je gegevens niet voor iets anders."
         ]
       },
       {
         "h": "Waarom dat mag",
         "p": [
-          "We gebruiken je gegevens omdat dat nodig is om een bod te doen en de verkoop af te ronden (uitvoering van een overeenkomst). Voor gegevens van afgeronde aankopen geldt daarnaast een wettelijke bewaarplicht voor de administratie."
+          "We gebruiken je gegevens omdat dat nodig is om de koop of verkoop uit te voeren (uitvoering van een overeenkomst). Voor gegevens van afgeronde aankopen en verkopen geldt daarnaast een wettelijke bewaarplicht voor de administratie."
         ]
       },
       {
         "h": "Hoe lang we ze bewaren",
         "list": [
           "Komt er geen deal? Dan verwijderen we het gesprek en de foto's binnen 3 maanden.",
-          "Is er een deal? Dan bewaren we alleen wat nodig is voor de administratie (datum, bedrag en betaalgegevens) zo lang als de wet voorschrijft, meestal 7 jaar. De rest van het gesprek verwijderen we binnen 3 maanden."
+          "Is er een deal of bestelling? Dan bewaren we alleen wat nodig is voor de administratie (datum, bedrag, wat er gekocht is en betaalgegevens) zo lang als de wet voorschrijft, meestal 7 jaar. Je adres en de rest van het gesprek verwijderen we binnen 3 maanden nadat de koop is afgerond."
         ]
       },
       {
         "h": "Met wie we ze delen",
         "p": [
-          "We verkopen of delen je gegevens met niemand. We gebruiken wel diensten die daarbij nodig zijn: WhatsApp (Meta) voor onze gesprekken en de bank of Tikkie voor betalingen. Die verwerken je gegevens volgens hun eigen privacybeleid."
+          "We verkopen of delen je gegevens met niemand. We gebruiken wel diensten die daarbij nodig zijn: WhatsApp (Meta) voor onze gesprekken, de bank of Tikkie en straks een online betaaldienst voor betalingen, PostNL voor verzending, en Vinted als je daar bij ons koopt. Die verwerken je gegevens volgens hun eigen privacybeleid."
         ]
       },
       {
         "h": "Deze website",
         "p": [
-          "Deze website gebruikt geen cookies. We tellen bezoeken anoniem met GoatCounter: welke pagina is bekeken, via welke link of QR-code iemand binnenkwam, en het type apparaat. Daarbij slaan we geen IP-adressen op en kunnen we niemand herkennen."
+          "Deze website gebruikt geen cookies en laadt geen scripts, lettertypes of advertenties van andere bedrijven. We tellen bezoeken anoniem met GoatCounter: welke pagina is bekeken, via welke website of QR-code iemand binnenkwam, de schermbreedte en op welke knoppen is geklikt. Daarbij worden geen IP-adressen bewaard en kunnen we niemand herkennen. De website wordt gehost door GitHub (GitHub Pages), dat technisch nodig is om de pagina's te tonen."
+        ]
+      },
+      {
+        "h": "Beveiliging",
+        "p": [
+          "De website werkt alleen via een beveiligde verbinding (https), heeft geen inlog en slaat zelf geen persoonsgegevens op. Je gegevens bewaren we alleen in onze eigen, beveiligde accounts. Zie je toch een beveiligingsprobleem? Laat het ons weten via {email}."
         ]
       },
       {

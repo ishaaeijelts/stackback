@@ -113,7 +113,7 @@ export const productSection = (ctx) => {
   const note = p.note ? p.note[ctx.lang] || p.note.nl : '';
   const action =
     p.status === 'available'
-      ? `<a class="btn btn--go btn--large" href="${orderHref(ctx, p)}" target="_blank" rel="noopener" data-goatcounter-click="order-${esc(p.slug)}">${icon.chat}<span>${esc(s.orderButton)}</span></a>
+      ? `<a class="btn btn--go btn--large" href="${orderHref(ctx, p)}" target="_blank" rel="noopener noreferrer" data-goatcounter-click="order-${esc(p.slug)}">${icon.chat}<span>${esc(s.orderButton)}</span></a>
          <p class="muted product__how">${esc(s.orderHow)}</p>`
       : `<p class="product__unavailable">${esc(s.unavailable[p.status])}</p>`;
   return `

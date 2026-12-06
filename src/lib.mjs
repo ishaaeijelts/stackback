@@ -19,7 +19,7 @@ export const waHref = (ctx) =>
 export const waAttrs = (ctx) =>
   `href="${waHref(ctx)}" data-wa data-wa-message="${esc(ctx.c.whatsapp.message)}" data-wa-ref-label="${esc(
     ctx.c.whatsapp.refLabel
-  )}" data-goatcounter-click="whatsapp" target="_blank" rel="noopener"`;
+  )}" data-goatcounter-click="whatsapp" target="_blank" rel="noopener noreferrer"`;
 
 /** Phone link for calling. Same number as WhatsApp (config.whatsappNumber). */
 export const telHref = (ctx) => `tel:+${ctx.config.whatsappNumber}`;
@@ -61,7 +61,7 @@ export const socialLinks = (ctx, cls = '') =>
     ? `<ul class="socials ${cls}">${socials(ctx)
         .map(
           (s) =>
-            `<li><a href="${s.href}" target="_blank" rel="noopener" data-goatcounter-click="${s.key}">${icon[s.key]}<span>${esc(s.name)}</span></a></li>`
+            `<li><a href="${s.href}" target="_blank" rel="noopener noreferrer" data-goatcounter-click="${s.key}">${icon[s.key]}<span>${esc(s.name)}</span></a></li>`
         )
         .join('')}</ul>`
     : '';

@@ -20,7 +20,37 @@
     });
   }
 
-  // 2. Header gets a bottom border once you scroll.
+  // 2. Anonymous visit counter (GoatCounter), without any third-party script or cookie.
+  //    We send only: the page path (+ flyer code), the referring site, the page title and the screen width.
+  var gc = document.querySelector('meta[name="goatcounter"]');
+  var local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  var count = function (path, title, isEvent) {
+    if (!gc || local) return;
+    var q = {
+      p: path,
+      t: title || document.title,
+      r: isEvent ? '' : document.referrer,
+      s: String(window.screen && screen.width || ''),
+      e: isEvent ? 'true' : 'false',
+      rnd: Math.random().toString(36).slice(2),
+    };
+    var url = 'https://' + gc.content + '.goatcounter.com/count?' +
+      Object.keys(q).map(function (k) { return k + '=' + encodeURIComponent(q[k]); }).join('&');
+    if (navigator.sendBeacon) navigator.sendBeacon(url);
+    else new Image().src = url;
+  };
+  count(location.pathname + (ref ? '?ref=' + ref : ''));
+  document.addEventListener('click', function (ev) {
+    var el = ev.target.closest && ev.target.closest('[data-goatcounter-click]');
+    if (el) count(el.getAttribute('data-goatcounter-click'), el.textContent.trim().slice(0, 60), true);
+  });
+
+  // 3. Links that open another site in a new tab never get access to this page.
+  document.querySelectorAll('a[target="_blank"]').forEach(function (a) {
+    a.rel = 'noopener noreferrer';
+  });
+
+  // 4. Header gets a bottom border once you scroll.
   var header = document.querySelector('.header');
   var onScroll = function () {
     if (header) header.classList.toggle('is-scrolled', window.scrollY > 8);
@@ -28,7 +58,7 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  // 3. Sticky WhatsApp button on phones: visible when neither the hero nor the final button is on screen.
+  // 5. Sticky WhatsApp button on phones: visible when neither the hero nor the final button is on screen.
   var sticky = document.getElementById('sticky');
   var targets = ['hero-cta', 'final-cta']
     .map(function (id) { return document.getElementById(id); })

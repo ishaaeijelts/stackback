@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { homePage, privacyPage, shopPage, productPage } from './src/page.mjs';
 import { visibleProducts } from './src/shop.mjs';
+import { validateProducts, validateContent } from './src/validate.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const dist = join(root, 'dist');
@@ -16,6 +17,14 @@ const langDir = (lang) => (lang === config.defaultLanguage ? '' : `${lang}/`);
 // Every page: its folder (relative to the language root) and its renderer.
 // Product pages are generated from src/products.json (hidden products get no page).
 const products = readJson('src/products.json').items;
+const problems = [
+  ...validateProducts(products, root),
+  ...validateContent(Object.fromEntries(config.languages.map((l) => [l, readJson(`src/content/${l}.json`)]))),
+];
+if (problems.length) {
+  console.error('Build stopped, please fix:\n- ' + problems.join('\n- '));
+  process.exit(1);
+}
 const PAGES = [
   { kind: 'home', dir: '', render: homePage },
   { kind: 'shop', dir: 'shop/', render: shopPage },

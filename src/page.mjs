@@ -14,13 +14,24 @@ import { shopTeaser, shopSection, productSection, productJsonLd, fullName, euro 
 
 const HOME = [hero, steps, buy, pricing, shopTeaser, photos, faq, cta];
 
-// Anonymous, cookieless visit counter. Only added when config.goatcounter is filled in.
-// The path includes ?ref=CODE so flyer scans per code show up separately.
-const goatcounter = (code) =>
-  code
-    ? `<script>window.goatcounter = { path: function () { return location.pathname + location.search } }</script>
-  <script data-goatcounter="https://${esc(code)}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>`
-    : '';
+// Content Security Policy: the browser only runs our own scripts and only talks to our own visit counter.
+// (GitHub Pages cannot send security headers, so this goes in a <meta> tag.)
+const csp = (config) =>
+  [
+    "default-src 'self'",
+    "script-src 'self'",
+    "style-src 'self'",
+    "font-src 'self'",
+    `img-src 'self' data:${config.goatcounter ? ` https://${config.goatcounter}.goatcounter.com` : ''}`,
+    `connect-src 'self'${config.goatcounter ? ` https://${config.goatcounter}.goatcounter.com` : ''}`,
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self' https://wa.me",
+    'upgrade-insecure-requests',
+  ].join('; ');
+
+/** JSON-LD safe for inline <script>: "<" escaped so content can never close the tag. */
+const ld = (obj) => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`;
 
 const head = (ctx, { title, description, jsonLd: pageJsonLd }) => {
   const { c, config, base } = ctx;
@@ -44,6 +55,8 @@ const head = (ctx, { title, description, jsonLd: pageJsonLd }) => {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="${csp(config)}">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
   <link rel="canonical" href="${url}">
@@ -64,10 +77,10 @@ const head = (ctx, { title, description, jsonLd: pageJsonLd }) => {
   <link rel="preload" href="${base}assets/fonts/bricolage-grotesque-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="${base}assets/fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${base}assets/css/site.css">
-  <script>document.documentElement.classList.add('js')</script>
-  ${ctx.kind === 'home' ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>` : ''}
-  ${pageJsonLd ? `<script type="application/ld+json">${JSON.stringify(pageJsonLd).replace(/</g, '\\u003c')}</script>` : ''}
-  ${goatcounter(config.goatcounter)}
+  <script src="${base}assets/js/early.js"></script>
+  ${ctx.kind === 'home' ? ld(jsonLd) : ''}
+  ${pageJsonLd ? [].concat(pageJsonLd).map(ld).join('\n  ') : ''}
+  ${config.goatcounter ? `<meta name="goatcounter" content="${esc(config.goatcounter)}">` : ''}
 </head>
 <body>`;
 };
